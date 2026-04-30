@@ -1,124 +1,21 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Cronômetro de Datas</title>
-    <style>
-        :root {
-            --primary-color: #6c5ce7;
-            --bg-color: #0f0c29;
-            --text-color: #ffffff;
-        }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meus objetivos do ano</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(to right, #24243e, #302b63, #0f0c29);
-            color: var(--text-color);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
-
-        .container {
-            text-align: center;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 3rem;
-            border-radius: 20px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        h1 { font-size: 2rem; margin-bottom: 2rem; }
-
-        .countdown {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-        }
-
-        .time-segment {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .number {
-            font-size: 3.5rem;
-            font-weight: bold;
-            background: var(--primary-color);
-            padding: 10px 20px;
-            border-radius: 10px;
-            min-width: 80px;
-        }
-
-        .label {
-            margin-top: 10px;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            letter-spacing: 2px;
-        }
-    </style>
-</head>
-<body>
-
-    <div class="container">
-        <h1 id="event-name">Contagem Regressiva para o Evento</h1>
-        <div class="countdown">
-            <div class="time-segment">
-                <div id="days" class="number">00</div>
-                <div class="label">Dias</div>
-            </div>
-            <div class="time-segment">
-                <div id="hours" class="number">00</div>
-                <div class="label">Horas</div>
-            </div>
-            <div class="time-segment">
-                <div id="minutes" class="number">00</div>
-                <div class="label">Minutos</div>
-            </div>
-            <div class="time-segment">
-                <div id="seconds" class="number">00</div>
-                <div class="label">Segundos</div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // --- CONFIGURAÇÃO ---
-        const dataAlvo = new Date('December 31, 2026 23:59:59').getTime();
-        const nomeDoEvento = "Ano Novo 2026";
-        // --------------------
-
-        document.getElementById('event-name').innerText = nomeDoEvento;
-
-        function atualizarCronometro() {
-            const agora = new Date().getTime();
-            const diferenca = dataAlvo - agora;
-
-            // Cálculos matemáticos para tempo
-            const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
-            const horas = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
-            const segundos = Math.floor((diferenca % (1000 * 60)) / 1000);
-
-            // Atualizar o HTML
-            document.getElementById('days').innerText = dias.toString().padStart(2, '0');
-            document.getElementById('hours').innerText = horas.toString().padStart(2, '0');
-            document.getElementById('minutes').innerText = minutos.toString().padStart(2, '0');
-            document.getElementById('seconds').innerText = segundos.toString().padStart(2, '0');
-
-            // Se o tempo acabar
-            if (diferenca < 0) {
-                clearInterval(intervalo);
-                document.querySelector('.container').innerHTML = "<h1>O evento chegou! 🚀</h1>";
-            }
-        }
-
-        const intervalo = setInterval(atualizarCronometro, 1000);
-        atualizarCronometro(); // Executa imediatamente
-    </script>
-</body>
+  <body>
+    <section class="conteudo-principal">
+      <h2 class="titulo-principal">Meus Objetivos do ano<span>_</span></h2>
+      <div class="botoes">
+        <button class="botao">Cursos na Alura</button>
+        <button class="botao">Criar projetos em Javascript</button>
+        <button class="botao">Criar um portfolio</button>
+        <button class="botao">Atualizar meu currículo</button>
+      </div>
+    </section>
+  </body>
 </html>
