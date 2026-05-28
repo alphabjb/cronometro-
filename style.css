@@ -3,7 +3,7 @@ root {
     --cor-fundo-externo: #151515; /* Fundo escuro de fora */
     --cor-fundo-card: #20202c;    /* Roxo/azul escuro profundo do card */
     --cor-divisoria: #2d2d3f;    /* Divisória sutil entre abas */
-    --cor-texto: #FFFFFF;
+    --cor-texto: #000000;
     --cor-destaque-verde: #00ffc8; /* Verde Alura */
 }
 
@@ -152,7 +152,7 @@ body {
 .contador {
     font-size: 1.5rem;
     font-weight: bold;
-    color: #FFFFFF;
+    color: #483D8B;
     margin-top: 15px;
 }
 
